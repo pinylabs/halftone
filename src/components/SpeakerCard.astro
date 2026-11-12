@@ -12,7 +12,7 @@ interface Props {
 const { speaker, as: Name = "b" } = Astro.props;
 ---
 
-<a class="group reveal block" href={`/speakers/#${speaker.id}`}>
+<a class="group reveal block" href={`/speakers/${speaker.id}/`}>
   <div class="aspect-square overflow-hidden border-2 bg-secondary-500 dark:bg-secondary-400">
     {
       speaker.data.photo ? (

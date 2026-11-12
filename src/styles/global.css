@@ -39,11 +39,31 @@
       @apply not-italic text-secondary-500 dark:text-secondary-400;
     }
   }
-  /* A page's title, its last word in the pink pass. */
+  /* A page's title, its last word in the pink pass. The pass's 500 is too light to read on the paper: 600 prints the
+     same pink, dark enough for the title's size in the light theme; 400 already reads on the dark one. Fills keep 500. */
   .page-title {
     @apply animate-rise text-banner font-black max-md:text-banner-sm;
     & em {
-      @apply not-italic text-primary-500 dark:text-primary-400;
+      @apply not-italic text-primary-600 dark:text-primary-400;
+    }
+  }
+  /* The programme's title, printed to the width of the column it shares with the photo: the widest word of the
+     display face measures 7.34em, so the size is the column's width over 7.5em, and it stops at the banner size
+     where the column has room. Its column is the query container, so the size follows it and not the window: at the
+     laptop breakpoint the header turns two-column, the column narrows, and the title steps down with it. */
+  .page-title--fit {
+    font-size: min(var(--text-banner), calc(100cqi / 7.5));
+  }
+
+  /* A speaker's or session's title: the poster's size on a wide page, smaller as the page narrows so a long name or
+     title never runs past it. */
+  .detail-title {
+    @apply animate-rise text-heading font-black lg:text-banner max-md:text-heading-sm;
+    /* A word longer than the column breaks rather than running past the page. */
+    overflow-wrap: break-word;
+    & em {
+      /* Display pink on the paper takes the 600 step, which clears 3:1; dark keeps the 400 step. */
+      @apply not-italic text-primary-600 dark:text-primary-400;
     }
   }
 
@@ -102,6 +122,16 @@
   }
   @keyframes drop-pin {
     from { opacity: 0; transform: translateY(-30px); }
+  }
+
+  /* The line-up ticker: the names run past on the pink pass, and the run holds still while a name is pointed at or
+     reached by keyboard, so it can be read and followed. */
+  .ticker {
+    animation: var(--animate-tick);
+  }
+  .ticker:hover,
+  .ticker:focus-within {
+    animation-play-state: paused;
   }
 }
 

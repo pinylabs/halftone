@@ -25,6 +25,13 @@ export function unsplash(src: string, width: number): string {
   return `${src}?w=${width}&q=75&auto=format&fit=crop`;
 }
 
+/** A session's clock time from its minutes past midnight, as the timetable prints it. */
+export function formatTime(minutes: number): string {
+  const hour = String(Math.floor(minutes / 60)).padStart(2, "0");
+  const minute = String(minutes % 60).padStart(2, "0");
+  return `${hour}:${minute}`;
+}
+
 export async function getFestival(): Promise<Festival> {
   const entry = await getEntry("festival", "halftone");
   if (!entry) throw new Error("src/content/festival.yaml needs its `halftone` entry.");

@@ -2,6 +2,12 @@
 
 A template for a design and print festival: a timetable of rooms by hours with the session on now lit, the speakers as a contact sheet, a drawn plan of the venue, and passes. It is a static Astro site. Its sample content, the Halftone festival in the city of Northport, is made up, and marked as sample in each of its files.
 
+![Halftone's home page](.piny/preview.webp)
+
+## Demo
+
+The demo is not live yet. The steps below run the site on your machine.
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
@@ -14,8 +20,8 @@ It needs Node 22 or later and pnpm. `pnpm build` writes the whole site to `dist/
 The festival lives in `src/content/`, so its words change without touching code:
 
 - `festival.yaml`: the name, dates, venue, city, days and rooms, the hero's words, the photos of the home, programme and venue, and the venue's notes.
-- `sessions/`: one file per session, with its day, time, length in hours, room, title, speaker, kind (talk, workshop or market) and blurb. The home shows one day's timetable, set by `homeDay`; the programme lists every session, with a page for each day, kind and room.
-- `speakers/`: one file per speaker or studio, with their name, role, photo and its credit.
+- `sessions/`: one file per session, with its day, time, length in hours, room, title, speaker, kind (talk, workshop or market) and blurb. The home shows one day's timetable, set by `homeDay`; the programme lists every session, with a page for each day, kind and room, and every session has a page of its own.
+- `speakers/`: one file per speaker or studio, with their name, role, photo and its credit. Every speaker has a page of their own, listing the sessions they give.
 - `passes/`: one file per pass. Give a pass a `url` and its button goes to your ticket seller; without one it leads to the passes page, which says no passes are on sale.
 
 While the festival is on, the timetable lights the sessions on now by the festival's own clock (`timeZone`); at any other time it lights the session marked `lit`.
