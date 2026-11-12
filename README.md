@@ -6,7 +6,7 @@ A template for a design and print festival: a timetable of rooms by hours with t
 
 ## Demo
 
-The demo is not live yet. The steps below run the site on your machine.
+Coming: the demo is not live yet. The steps below run the site on your machine.
 
 ## Start it
 
