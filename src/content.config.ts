@@ -1,26 +1,27 @@
 // Halftone's words live in these collections, under src/content/, so the festival changes without touching code.
 // Everything there now is sample content about a made-up festival.
-import { defineCollection, reference } from "astro:content";
+import { defineCollection, reference, type SchemaContext } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// A photo linked from Unsplash: its address on images.unsplash.com without a query, its words for a reader who
-// cannot see it, and its credit.
+// A photo the site keeps in src/assets/photos: its file, relative to the content file, its words for a reader who
+// cannot see it, and its credit, linked to the photo's Unsplash page.
 const credit = z.object({
   photographer: z.string(),
   profile: z.url(),
   page: z.url(),
 });
-const photo = z.object({
-  src: z.url(),
-  alt: z.string(),
-  credit,
-});
+const photo = (image: SchemaContext["image"]) =>
+  z.object({
+    src: image(),
+    alt: z.string(),
+    credit,
+  });
 
 // The festival itself: its name, dates, place, days and rooms, the hero's words and the photos of its pages.
 const festival = defineCollection({
   loader: file("src/content/festival.yaml"),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     title: z.string(),
     dates: z.string(),
@@ -36,9 +37,9 @@ const festival = defineCollection({
     days: z.array(z.object({ slug: z.string(), short: z.string(), name: z.string(), date: z.string() })).min(1),
     // The timetable has a column for each of these three rooms.
     rooms: z.array(z.object({ slug: z.string(), name: z.string() })).length(3),
-    hero: photo.extend({ caption: z.string() }),
-    programmePhoto: photo,
-    venuePhoto: photo,
+    hero: photo(image).extend({ caption: z.string() }),
+    programmePhoto: photo(image),
+    venuePhoto: photo(image),
     gettingHere: z.string(),
     venueNotes: z.array(z.string()),
     passesNote: z.string(),
@@ -50,7 +51,7 @@ const festival = defineCollection({
 // on now when the festival is not on.
 const sessions = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/sessions" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     day: z.string(),
     time: z.string().regex(/^\d\d:\d\d$/),
     hours: z.number().int().min(1).max(3).default(1),
@@ -61,7 +62,7 @@ const sessions = defineCollection({
     kind: z.enum(["talk", "workshop", "market"]),
     blurb: z.string(),
     places: z.string().optional(),
-    photo: z.url().optional(),
+    photo: image().optional(),
     lit: z.boolean().default(false),
   }),
 });
@@ -70,10 +71,10 @@ const sessions = defineCollection({
 // One without a photo is printed as a dot screen.
 const speakers = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/speakers" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     role: z.string(),
-    photo: z.url().optional(),
+    photo: image().optional(),
     credit: credit.optional(),
     order: z.number(),
     lineup: z.number(),

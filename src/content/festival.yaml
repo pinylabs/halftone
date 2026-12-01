@@ -19,7 +19,7 @@ halftone:
     - { slug: press-room, name: Press Room }
     - { slug: the-yard, name: The Yard }
   hero:
-    src: https://images.unsplash.com/photo-1619229725920-ac8b63b0631a
+    src: ../assets/photos/closing-night-crowd.jpg
     alt: A festival crowd at night under falling confetti
     caption: Last year's closing night
     credit:
@@ -27,14 +27,14 @@ halftone:
       profile: https://unsplash.com/@onthesearchforpineapples
       page: https://unsplash.com/photos/people-gathering-on-concert-during-night-time-W6_txbgkkeU
   programmePhoto:
-    src: https://images.unsplash.com/photo-1773525912431-ee1eff5e1ab9
+    src: ../assets/photos/screen-printing-press.jpg
     alt: A screen printing press in a workshop
     credit:
       photographer: Anthony Roberts
       profile: https://unsplash.com/@arcreates
       page: https://unsplash.com/photos/industrial-screen-printing-machine-in-a-workshop-setting-mwzpm3uNOlI
   venuePhoto:
-    src: https://images.unsplash.com/photo-1779608993327-5531b0d41c69
+    src: ../assets/photos/the-dye-works.jpg
     alt: The old dye works, light through its high windows
     credit:
       photographer: X F
