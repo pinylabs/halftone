@@ -7,13 +7,14 @@ const links = [
   { href: "/speakers/", label: "Speakers" },
   { href: "/venue/", label: "Venue" },
 ];
-const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
+// A session's page belongs to the programme, so the programme's link is current there too.
+const current = (href: string) => (path.startsWith(href) || (href === "/programme/" && path.startsWith("/sessions/")) ? "page" : undefined);
 ---
 
 <header>
   <div class="wrap">
     <div class="flex h-19 items-center justify-between border-b-2">
-      <a class="font-display text-title font-extrabold tracking-mark" href="/">HALF<b class="text-primary-500 dark:text-primary-400">TONE</b></a>
+      <a class="font-display text-title font-extrabold tracking-mark" href="/">HALF<b class="text-primary-700 dark:text-primary-400">TONE</b></a>
       <nav class="flex items-center gap-6.5 text-ui font-semibold" aria-label="Primary">
         {links.map((link) => <a class="max-md:hidden" href={link.href} aria-current={current(link.href)}>{link.label}</a>)}
         <a class="rounded-tag bg-neutral-900 px-4.5 py-2.5 text-tertiary-100 transition duration-250 ease-glide hover:-translate-y-0.5 dark:bg-tertiary-200 dark:text-neutral-950" href="/passes/" aria-current={current("/passes/")}>Get a pass</a>

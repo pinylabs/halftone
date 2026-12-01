@@ -18,5 +18,8 @@ const { pass } = Astro.props;
   href={pass.data.url ?? `/passes/#${pass.id}`}
 >
   <b class="block font-display text-price">{pass.data.price}</b>
-  <span class="opacity-85">{pass.data.blurb}</span>
+  <!-- The stub's line is dimmed to 80% on the ink passes. On the pink pass 80% ink composites to 4.3:1, under the
+       4.5:1 a small line needs (the darkest ink in the palette only reaches 4.4:1 there), so it is dimmed to 90%
+       instead: 4.96:1 on the light page and 5.6:1 on the dark one. -->
+  <span class:list={[pass.data.highlight ? "opacity-90" : "opacity-80"]}>{pass.data.blurb}</span>
 </a>

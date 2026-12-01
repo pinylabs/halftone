@@ -61,7 +61,7 @@ const label = (session: Session) => {
             <div class:list={["slot", span[session.data.hours as 1 | 2 | 3]]}>
               <a
                 class="session group"
-                href={`/programme/${session.day.slug}/#${session.id}`}
+                href={`/sessions/${session.id}/`}
                 data-kind={session.data.kind}
                 data-now={session.data.lit ? "" : undefined}
                 data-start={session.start}

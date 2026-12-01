@@ -2,6 +2,8 @@
 // The footer every page shares: that the festival is a sample, the credits of the photos it shows, and the Pinies
 // who made the site.
 import { getCredits, getFestival } from "../lib/festival";
+import AstroMark from "./AstroMark.astro";
+import PiniesFaces from "./PiniesFaces.astro";
 
 const festival = await getFestival();
 const credits = await getCredits();
@@ -14,9 +16,12 @@ const credits = await getCredits();
         <Fragment>{i > 0 && ", "}<a class="hover:underline" href={credit.page}>{credit.photographer}</a></Fragment>
       ))} on Unsplash.
     </p>
-    <p class="flex flex-wrap gap-x-5 gap-y-1">
-      <span class="whitespace-nowrap">Made by the Pinies in <a class="font-semibold text-neutral-900 hover:underline dark:text-tertiary-200" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a></span>
-      <span>A Piny template preview</span>
-    </p>
+    <div class="flex flex-wrap items-end gap-x-3 gap-y-2">
+      <PiniesFaces size={40} id="footer-pinies" />
+      <p class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <span>Made by the Pinies in <a class="whitespace-nowrap font-semibold text-neutral-900 hover:underline dark:text-tertiary-200" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a>, on <a class="whitespace-nowrap font-semibold text-neutral-900 hover:underline dark:text-tertiary-200" href="https://astro.build/"><AstroMark />Astro</a>.</span>
+        <span>A Piny template</span>
+      </p>
+    </div>
   </div>
 </footer>

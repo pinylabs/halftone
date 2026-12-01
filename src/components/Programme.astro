@@ -2,7 +2,8 @@
 // The programme: every session, day by day, with the filters as plain links to the programme's own static pages
 // (a day, a kind or a room). A session with places to book opens out with its host and a booking line.
 import Site from "../layouts/Site.astro";
-import { getFestival, getSessions, unsplash, type Session } from "../lib/festival";
+import { Image } from "astro:assets";
+import { getFestival, getSessions, type Session } from "../lib/festival";
 
 interface Props {
   /** The filter's slug, from the programme's filters; none for every session. */
@@ -36,10 +37,14 @@ const host = (session: Session) => (session.speaker ? `With ${session.speaker.da
 
 <Site title={filter ? `${active.label} — The programme` : "The programme"}>
   <main class="wrap">
-    <div class="grid grid-cols-top items-end gap-9 pt-11 pb-7.5 max-md:grid-cols-1">
-      <h1 class="page-title">The <em>programme</em></h1>
+    {/* The title sizes itself to the column beside the photo, so the display face's long word fits it at every width;
+        under a laptop the heading takes the whole page above the photo, where a two-column split would squeeze it. */}
+    <div class="grid grid-cols-top items-end gap-9 pt-11 pb-7.5 max-lg:grid-cols-1">
+      <div class="@container">
+        <h1 class="page-title page-title--fit">The <em>programme</em></h1>
+      </div>
       <figure class="aspect-4/3 overflow-hidden border-2 bg-primary-500 dark:bg-primary-400">
-        <img class="block size-full object-cover mix-blend-multiply grayscale contrast-115" src={unsplash(festival.programmePhoto.src, 900)} width="900" height="675" alt={festival.programmePhoto.alt} />
+        <Image class="block size-full object-cover mix-blend-multiply grayscale contrast-115" src={festival.programmePhoto.src} widths={[450, 900]} sizes="(max-width: 1023px) 100vw, 420px" loading="eager" alt={festival.programmePhoto.alt} />
       </figure>
     </div>
     <nav class="sticky top-0 z-2 flex flex-wrap gap-2 border-y-2 bg-tertiary-100 py-4 dark:bg-neutral-950" aria-label="Filter the programme">
@@ -77,7 +82,11 @@ const host = (session: Session) => (session.speaker ? `With ${session.speaker.da
                 <time class="font-display text-title font-bold">{session.data.time}</time>
                 <span class="text-small font-bold tracking-caps text-neutral-600 uppercase max-md:hidden dark:text-neutral-300">{session.room.name}</span>
                 <div>
-                  <h3 class="block text-row font-bold">{session.data.title}</h3>
+                  <h3 class="block text-row font-bold">
+                    <a class="hover:underline decoration-2 decoration-primary-500 underline-offset-3" href={`/sessions/${session.id}/`}>
+                      {session.data.title}
+                    </a>
+                  </h3>
                   <p class="mt-1 max-w-blurb leading-blurb text-neutral-600 dark:text-neutral-300">{session.data.blurb}</p>
                 </div>
                 <span class:list={["justify-self-end border-2 px-2.5 py-1.5 font-display text-tag font-extrabold tracking-caps uppercase max-md:hidden", kindTag[session.data.kind]]}>
@@ -86,7 +95,7 @@ const host = (session: Session) => (session.speaker ? `With ${session.speaker.da
                 {open && (
                   <div class="col-start-3 col-end-5 mt-1 flex items-center gap-4 max-md:col-start-1 max-md:col-end-3">
                     {session.data.photo && (
-                      <img class="size-16 border-2 object-cover grayscale" loading="lazy" src={unsplash(session.data.photo, 200)} width="200" height="200" alt="" />
+                      <Image class="size-16 border-2 object-cover grayscale" src={session.data.photo} widths={[100, 200]} sizes="64px" alt="" />
                     )}
                     <span>
                       {host(session)}

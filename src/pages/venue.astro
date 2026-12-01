@@ -2,7 +2,8 @@
 // The venue: the building, its plan and how to get there.
 import VenuePlan from "../components/VenuePlan.astro";
 import Site from "../layouts/Site.astro";
-import { getFestival, unsplash } from "../lib/festival";
+import { Image } from "astro:assets";
+import { getFestival } from "../lib/festival";
 
 const festival = await getFestival();
 ---
@@ -14,7 +15,7 @@ const festival = await getFestival();
     </div>
     <div class="grid grid-cols-2 items-stretch gap-7 max-md:grid-cols-1">
       <figure class="overflow-hidden border-2">
-        <img class="block size-full object-cover" src={unsplash(festival.venuePhoto.src, 1400)} width="1400" height="1050" alt={festival.venuePhoto.alt} />
+        <Image class="block size-full object-cover" src={festival.venuePhoto.src} widths={[700, 1400]} sizes="(max-width: 767px) 100vw, 50vw" loading="eager" alt={festival.venuePhoto.alt} />
       </figure>
       <VenuePlan note={festival.gettingHere} />
     </div>

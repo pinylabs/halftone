@@ -1,25 +1,32 @@
 ---
-// The line-up ticker: every speaker's name, in the line-up's order, running past on the pink pass. The names are
-// drawn twice so the run loops without a seam; a reader is given the list once.
+// The line-up ticker: every speaker's name, in the line-up's order, running past on the pink pass. Each name leads
+// to its speaker's page; the names are drawn twice so the run loops without a seam, the second copy kept out of a
+// reader's and the keyboard's way, and the run holds still while a name is pointed at or reached by keyboard.
 import type { Speaker } from "../lib/festival";
 
 interface Props {
   speakers: Speaker[];
 }
 
-const lineup = [...Astro.props.speakers].sort((a, b) => a.data.lineup - b.data.lineup).map((speaker) => speaker.data.name);
+const lineup = [...Astro.props.speakers].sort((a, b) => a.data.lineup - b.data.lineup);
 ---
 
-<div class="mt-7.5 overflow-hidden border-y-2 border-neutral-900 bg-primary-500 text-neutral-900 dark:border-tertiary-200 dark:bg-primary-400">
-  <p class="sr-only">The line-up: {lineup.join(", ")}.</p>
-  <div class="flex w-max animate-tick gap-10.5 py-3 font-display text-ticker font-extrabold whitespace-nowrap max-md:text-ticker-sm" aria-hidden="true">
+<nav class="mt-7.5 overflow-hidden border-y-2 border-neutral-900 bg-primary-500 text-neutral-900 dark:border-tertiary-200 dark:bg-primary-400" aria-label="The line-up">
+  <div class="ticker flex w-max gap-10.5 py-3 font-display text-ticker font-extrabold whitespace-nowrap max-md:text-ticker-sm">
     {
-      [...lineup, ...lineup].map((name) => (
+      [...lineup, ...lineup].map((speaker, i) => (
         <Fragment>
-          <span>{name}</span>
-          <span class="text-secondary-500 dark:text-secondary-400">✺</span>
+          <a
+            class="hover:underline decoration-2 underline-offset-4"
+            href={`/speakers/${speaker.id}/`}
+            aria-hidden={i >= lineup.length ? "true" : undefined}
+            tabindex={i >= lineup.length ? -1 : undefined}
+          >
+            {speaker.data.name}
+          </a>
+          <span class="text-secondary-500 dark:text-secondary-400" aria-hidden="true">✺</span>
         </Fragment>
       ))
     }
   </div>
-</div>
+</nav>

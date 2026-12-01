@@ -24,7 +24,7 @@ const sessions = await getSessions();
                 .filter((session) => session.speaker?.id === speaker.id)
                 .map((session) => (
                   <li>
-                    <a class="border-b-2 border-primary-500 dark:border-primary-400" href={`/programme/${session.day.slug}/#${session.id}`}>
+                    <a class="border-b-2 border-primary-500 dark:border-primary-400" href={`/sessions/${session.id}/`}>
                       {session.day.short}, {session.data.time} · {session.data.title}
                     </a>
                   </li>

@@ -1,7 +1,8 @@
 ---
 // A frame of the contact sheet: the speaker printed in blue until pointed at, their name and what they do. One
 // without a photo is printed as the dot screen alone.
-import { unsplash, type Speaker } from "../lib/festival";
+import { Image } from "astro:assets";
+import type { Speaker } from "../lib/festival";
 
 interface Props {
   speaker: Speaker;
@@ -12,11 +13,11 @@ interface Props {
 const { speaker, as: Name = "b" } = Astro.props;
 ---
 
-<a class="group reveal block" href={`/speakers/#${speaker.id}`}>
+<a class="group reveal block" href={`/speakers/${speaker.id}/`}>
   <div class="aspect-square overflow-hidden border-2 bg-secondary-500 dark:bg-secondary-400">
     {
       speaker.data.photo ? (
-        <img class="contact" loading="lazy" src={unsplash(speaker.data.photo, 600)} width="600" height="600" alt={speaker.data.name} />
+        <Image class="contact" src={speaker.data.photo} widths={[300, 600]} sizes="(max-width: 767px) 50vw, 330px" alt={speaker.data.name} />
       ) : (
         <div class="dots size-full opacity-40" />
       )

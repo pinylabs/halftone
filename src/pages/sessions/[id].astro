@@ -1,0 +1,85 @@
+---
+// One session's page: what it is, when and where it happens, and who gives it, with links back out to the
+// programme and through to the speaker's own page.
+import type { GetStaticPaths } from "astro";
+import SpeakerCard from "../../components/SpeakerCard.astro";
+import Site from "../../layouts/Site.astro";
+import { formatTime, getFestival, getSessions, type Session } from "../../lib/festival";
+
+export const getStaticPaths = (async () => {
+  const sessions = await getSessions();
+  return sessions.map((session) => ({ params: { id: session.id }, props: { session } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const { data, day, room, speaker } = session;
+const time = `${formatTime(session.start)}–${formatTime(session.end)}`;
+const festival = await getFestival();
+
+// The tags the programme prints: pink for a talk, blue for a workshop, the ink rule for a market.
+const kindTag = {
+  talk: "border-neutral-900 bg-primary-500 text-neutral-900 dark:bg-primary-400",
+  workshop: "border-secondary-500 bg-secondary-500 text-white dark:border-secondary-400 dark:bg-secondary-400 dark:text-neutral-900",
+  market: "",
+} as const;
+---
+
+<Site title={data.title} description={`${data.title}, ${day.name}, ${time}, ${room.name}, at ${festival.name}.`}>
+  <main class="wrap">
+    <div class="pt-11 pb-7.5">
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-label font-semibold" aria-label="Breadcrumb">
+        <a class="border-b-2 border-primary-500 dark:border-primary-400" href={`/programme/${day.slug}/`}>← {day.short}</a>
+        <a class="border-b-2 border-primary-500 dark:border-primary-400" href="/programme/">The programme</a>
+      </nav>
+      <p class="mt-6.5">
+        <span class:list={["inline-block border-2 px-2.5 py-1.5 font-display text-tag font-extrabold tracking-caps uppercase", kindTag[data.kind]]}>
+          {data.kind}
+        </span>
+      </p>
+      <h1 class="detail-title mt-5">{data.title}</h1>
+      <p class="mt-5.5 max-w-lede text-lede max-md:text-lede-sm">{data.blurb}</p>
+      {data.note && <p class="mt-4 font-display text-label font-bold tracking-caps text-neutral-600 uppercase dark:text-neutral-300">{data.note}</p>}
+    </div>
+    <div class:list={["grid reveal items-start gap-9 border-t-2 pt-9.5 pb-22 max-lg:grid-cols-1", speaker ? "grid-cols-top" : "grid-cols-1"]}>
+      <section aria-labelledby="session-details">
+        <h2 id="session-details" class="section-title">The <em>details</em></h2>
+        <dl class="mt-4 max-w-blurb divide-y divide-dashed divide-tertiary-300 dark:divide-neutral-700">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+            <dt class="text-tag font-bold tracking-caps text-neutral-600 uppercase dark:text-neutral-300">Day</dt>
+            <dd class="text-title font-bold">{day.name}</dd>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+            <dt class="text-tag font-bold tracking-caps text-neutral-600 uppercase dark:text-neutral-300">Time</dt>
+            <dd class="text-title font-bold">{time}</dd>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+            <dt class="text-tag font-bold tracking-caps text-neutral-600 uppercase dark:text-neutral-300">Room</dt>
+            <dd class="text-title font-bold">{room.name}</dd>
+          </div>
+        </dl>
+        {
+          data.places && (
+            <p class="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-ui">
+              <span class="font-bold">{data.places}</span>
+              <a class="border-b-2 border-primary-500 font-bold dark:border-primary-400" href="/passes/">Book a place →</a>
+            </p>
+          )
+        }
+      </section>
+      {
+        speaker && (
+          <aside aria-labelledby="session-speaker">
+            <h2 id="session-speaker" class="section-title">The <em>speaker</em></h2>
+            <div class="mt-4 max-w-lede">
+              <SpeakerCard speaker={speaker} />
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </main>
+</Site>
