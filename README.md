@@ -42,6 +42,12 @@ The site keeps its own copies in `src/assets/photos/`, each at the width its lar
 - Speakers: Ada Mensah: [Eileen Martin](https://unsplash.com/@wolff_photography) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-woman-with-long-hair-smiling-and-looking-up-HhR0bbux3ps), kept as `src/assets/photos/speaker-ada-mensah.jpg`.
 - Speakers: Rue Takahashi: [McFollis](https://unsplash.com/@thisismcfollis) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/young-man-in-white-t-shirt-against-a-red-background-RH3c5rM-Zqk), kept as `src/assets/photos/speaker-rue-takahashi.jpg`.
 
+## The footer's Pinies
+
+The footer shows the five Pinies who made the site, left to right: Sara, the Designer, with the pencil; Kai, the Developer, with the laptop; Your Innie, with the key, a little larger in the middle; Lee, QA, with the magnifying glass; and Mia, the Reviewer, with the lightbulb. `src/components/PiniesFaces.astro` draws them inline, and `src/components/SiteFooter.astro` sets them beside the line "Made by the Pinies in Piny Studio, on Astro."
+
+The Astro mark in that line, `src/components/AstroMark.astro`, is `simple-icons:astro` from [Simple Icons](https://github.com/simple-icons/simple-icons), under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The Piny Studio mark is Piny's, as the licence below says.
+
 ## Licence
 
-MIT, Copyright (c) 2026 pinylabs; see [LICENSE](LICENSE). Made by the Pinies in [Piny Studio](https://piny.studio/home/). The Piny Studio mark in `public/brand` is Piny's and is not covered by this template's MIT licence.
+MIT, Copyright (c) 2026 pinylabs; see [LICENSE](LICENSE). Made by the Pinies in [Piny Studio](https://piny.studio/home/), on [Astro](https://astro.build/). The Piny Studio mark in `public/brand` is Piny's and is not covered by this template's MIT licence.
