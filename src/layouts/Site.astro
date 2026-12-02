@@ -15,6 +15,12 @@ interface Props {
 const festival = await getFestival();
 const { title, description = `${festival.dates}, ${festival.venue}, ${festival.city}. ${festival.lede}` } = Astro.props;
 const fullTitle = title ? `${title} — ${festival.name}` : festival.title;
+// A page's address is known when the site's is: from Astro's `site`, which a publish gives a static build as
+// PINY_SITE_URL, or from the request on a page rendered on the server. Without it a page names no canonical address,
+// and its shared picture is a path on the same site.
+const base = Astro.site ?? (Astro.isPrerendered ? undefined : Astro.url);
+const canonical = base && new URL(Astro.url.pathname, base).href;
+const share = base ? new URL("/share.jpg", base).href : "/share.jpg";
 ---
 
 <!doctype html>
@@ -24,6 +30,12 @@ const fullTitle = title ? `${title} — ${festival.name}` : festival.title;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-unbounded" preload={[{ style: "normal" }]} />
     <Font cssVariable="--font-space-grotesk" />
