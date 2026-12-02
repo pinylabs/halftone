@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 // The frame of every page: the festival's fonts, the header, the footer with the photos' credits, and the styles.
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -24,8 +25,8 @@ const fullTitle = title ? `${title} — ${festival.name}` : festival.title;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600..900&family=Space+Grotesk:wght@400..700&display=swap" />
+    <Font cssVariable="--font-unbounded" preload={[{ style: "normal" }]} />
+    <Font cssVariable="--font-space-grotesk" />
   </head>
   <body>
     <SiteHeader />

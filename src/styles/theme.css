@@ -74,8 +74,8 @@
   --color-white: #fff;
 
   /* Faces, loaded from Google Fonts by the layout: Unbounded for the wide display, Space Grotesk for the words. */
-  --font-sans: 'Space Grotesk', system-ui, sans-serif;
-  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-unbounded);
   --font-mono: monospace;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
