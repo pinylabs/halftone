@@ -9,6 +9,10 @@
 /* The link for the page, filter or day being shown. */
 @custom-variant current (&[aria-current]);
 
+/* A photo served in two formats sits in a <picture>, which takes no part in the layout: the photo inside it is
+   sized and placed as it would be on its own. */
+picture { display: contents; }
+
 @layer base {
   /* Tailwind's preflight gives html a line height of 1.5; Halftone's text keeps the browser's normal one. */
   html {

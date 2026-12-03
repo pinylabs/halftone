@@ -2,7 +2,7 @@
 // The programme: every session, day by day, with the filters as plain links to the programme's own static pages
 // (a day, a kind or a room). A session with places to book opens out with its host and a booking line.
 import Site from "../layouts/Site.astro";
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { getFestival, getSessions, type Session } from "../lib/festival";
 
 interface Props {
@@ -44,7 +44,7 @@ const host = (session: Session) => (session.speaker ? `With ${session.speaker.da
         <h1 class="page-title page-title--fit">The <em>programme</em></h1>
       </div>
       <figure class="aspect-4/3 overflow-hidden border-2 bg-primary-500 dark:bg-primary-400">
-        <Image class="block size-full object-cover mix-blend-multiply grayscale contrast-115" src={festival.programmePhoto.src} widths={[450, 900]} sizes="(max-width: 1023px) 100vw, 420px" loading="eager" alt={festival.programmePhoto.alt} />
+        <Picture formats={["avif", "webp"]} class="block size-full object-cover mix-blend-multiply grayscale contrast-115" src={festival.programmePhoto.src} widths={[450, 900]} sizes="(max-width: 1023px) 100vw, 420px" loading="eager" alt={festival.programmePhoto.alt} />
       </figure>
     </div>
     <nav class="sticky top-0 z-2 flex flex-wrap gap-2 border-y-2 bg-tertiary-100 py-4 dark:bg-neutral-950" aria-label="Filter the programme">
@@ -95,7 +95,7 @@ const host = (session: Session) => (session.speaker ? `With ${session.speaker.da
                 {open && (
                   <div class="col-start-3 col-end-5 mt-1 flex items-center gap-4 max-md:col-start-1 max-md:col-end-3">
                     {session.data.photo && (
-                      <Image class="size-16 border-2 object-cover grayscale" src={session.data.photo} widths={[100, 200]} sizes="64px" alt="" />
+                      <Picture formats={["avif", "webp"]} class="size-16 border-2 object-cover grayscale" src={session.data.photo} widths={[100, 200]} sizes="64px" alt="" />
                     )}
                     <span>
                       {host(session)}

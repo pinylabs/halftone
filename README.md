@@ -40,7 +40,7 @@ The pages are styled with Tailwind CSS 4. Every colour, face, size, measure and 
 
 ## Photos
 
-The site keeps its own copies in `src/assets/photos/`, each at the width its largest place needs, under the Unsplash License. The content files name them by their path, relative to the file, and the pages draw them through Astro's `<Image>`, which writes WebP copies at the widths each place needs when the site is built. The home's hero offers a phone-sized copy first and loads at high priority, ahead of the rest.
+The site keeps its own copies in `src/assets/photos/`, each at the width its largest place needs, under the Unsplash License. The content files name them by their path, relative to the file, and the pages draw them through Astro's `<Picture>`, which writes AVIF and WebP copies at the widths each place needs when the site is built, so that a browser takes the lighter one it can show. The home's hero offers a phone-sized copy first and loads at high priority, ahead of the rest.
 
 - Home: the hero, last year's closing night: [Colin Lloyd](https://unsplash.com/@onthesearchforpineapples) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/people-gathering-on-concert-during-night-time-W6_txbgkkeU), kept as `src/assets/photos/closing-night-crowd.jpg`.
 - The programme, and the thumbnails of two of its workshops: the print workshop: [Anthony Roberts](https://unsplash.com/@arcreates) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/industrial-screen-printing-machine-in-a-workshop-setting-mwzpm3uNOlI), kept as `src/assets/photos/screen-printing-press.jpg`.
